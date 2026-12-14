@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html, body {
+  font-family: var(--font-sans);
+  background-color: #070b14;
+  color: #e2e8f0;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: rgba(34, 211, 238, 0.16);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3 {
+  text-wrap: balance;
+}
+
+button, a, [role="button"], select, input, summary {
+  touch-action: manipulation;
+}
+
+button, [role="button"], select {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.8);
+  outline-offset: 2px;
+}
+
+.touch-scroll-x {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+.text-fluid-hero {
+  font-size: clamp(1.75rem, 4.2vw, 3rem);
+  line-height: 1.1;
+}
+
+.text-fluid-title {
+  font-size: clamp(1rem, 2.2vw, 1.375rem);
+  line-height: 1.25;
+}
+
+/* Tabular numerals for jitter-free scientific and telemetry data */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom technical radar sweep animation */
+@keyframes radar-sweep {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-radar-sweep {
+  animation: radar-sweep 4s linear infinite;
+}
+
+/* Emergency severe lightning alert pulsing glow & high-contrast flash sweep */
+@keyframes severe-lightning-glow {
+  0%, 100% {
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.45), 0 0 32px rgba(244, 63, 94, 0.2);
+    border-color: rgba(251, 113, 133, 0.85);
+  }
+  50% {
+    box-shadow: 0 0 26px rgba(244, 63, 94, 0.92), 0 0 54px rgba(251, 191, 36, 0.35), inset 0 0 18px rgba(244, 63, 94, 0.28);
+    border-color: rgba(254, 205, 211, 1);
+  }
+}
+
+@keyframes severe-lightning-flash-bg {
+  0%, 100% {
+    opacity: 0.12;
+  }
+  18% {
+    opacity: 0.88;
+  }
+  34% {
+    opacity: 0.22;
+  }
+  52% {
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.16;
+  }
+}
+
+@keyframes severe-lightning-sheen {
+  0% {
+    transform: translateX(-115%) skewX(-18deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.75;
+  }
+  55% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-severe-lightning-glow {
+  animation: severe-lightning-glow 1.45s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-critical-lightning-glow {
+  animation: severe-lightning-glow 0.9s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.animate-severe-lightning-flash {
+  animation: severe-lightning-flash-bg 1.45s ease-in-out infinite;
+}
+
+.animate-critical-lightning-flash {
+  animation: severe-lightning-flash-bg 0.9s ease-in-out infinite;
+}
+
+.animate-severe-lightning-sheen {
+  animation: severe-lightning-sheen 2.1s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-radar-sweep,
+  .animate-severe-lightning-glow,
+  .animate-critical-lightning-glow,
+  .animate-severe-lightning-flash,
+  .animate-critical-lightning-flash,
+  .animate-severe-lightning-sheen {
+    animation: none !important;
+  }
+}
+
+/* Custom scrollbars for high-density radar docks, map lists, and data tables */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(11, 19, 36, 0.7);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(51, 65, 85, 0.7);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.9);
+}
+
+/* Official PDF / Print Station Briefing Stylesheet */
+@page {
+  size: auto;
+  margin: 12mm;
+}
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: auto !important;
+    width: 100% !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-briefing-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .print-briefing-sheet thead {
+    display: table-header-group;
+  }
+
+  .print-briefing-sheet tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix Remix Remix  YIMEN AI STUDIOGLOBAL  WEATHER APP  MISS ",
+  "description": "Integrated Meteorological Service System with Doppler Radar Workstation, Skew-T Soundings, Multi-Hazard Early Warnings, and PostgreSQL Climate Telemetry.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <radialGradient id="radarBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0f2342" />
+      <stop offset="100%" stop-color="#070b14" />
+    </radialGradient>
+    <linearGradient id="sweepBeam" x1="50%" y1="50%" x2="90%" y2="15%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.85" />
+      <stop offset="100%" stop-color="#06b6d4" stop-opacity="0.08" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="96" fill="url(#radarBg)" />
+  <circle cx="256" cy="256" r="186" stroke="#1e3a5f" stroke-width="6" />
+  <circle cx="256" cy="256" r="126" stroke="#1e3a5f" stroke-width="5" stroke-dasharray="10 10" />
+  <circle cx="256" cy="256" r="66" stroke="#22d3ee" stroke-opacity="0.55" stroke-width="4" />
+  <path d="M256 256 L414 156 A186 186 0 0 0 315 80 Z" fill="url(#sweepBeam)" />
+  <line x1="256" y1="60" x2="256" y2="452" stroke="#1e3a5f" stroke-width="3" />
+  <line x1="60" y1="256" x2="452" y2="256" stroke="#1e3a5f" stroke-width="3" />
+  <circle cx="332" cy="186" r="22" fill="#f59e0b" fill-opacity="0.9" />
+  <circle cx="332" cy="186" r="11" fill="#ef4444" />
+  <circle cx="256" cy="256" r="16" fill="#22d3ee" />
+  <circle cx="256" cy="256" r="7" fill="#ecfeff" />
+</svg>
